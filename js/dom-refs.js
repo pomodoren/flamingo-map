@@ -42,7 +42,14 @@ export const messageElement = document.getElementById("map-message");
 export const visibleCountElement = document.getElementById("visible-count");
 export const protestCountElement = document.getElementById("protest-count");
 export const plannedCountElement = document.getElementById("planned-count");
-export const majorCountElement = document.getElementById("major-count");
+export const countryCountElement = document.getElementById("country-count");
+export const countryStatsBodyElement = document.getElementById(
+  "country-stats-body"
+);
+export const cityStatsCountElement = document.getElementById(
+  "city-stats-count"
+);
+export const cityStatsBodyElement = document.getElementById("city-stats-body");
 export const protestTimelineElement = document.getElementById(
   "protest-timeline"
 );

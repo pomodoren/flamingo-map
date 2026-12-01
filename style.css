@@ -1686,15 +1686,150 @@ button {
   color: var(--status-confirmed-text);
 }
 
-.stat-major {
-  color: var(--importance-major);
-}
-
 .stats-note {
   margin: 14px 0 0;
   color: var(--muted);
   font-size: .78rem;
   line-height: 1.4;
+}
+
+/* Per-country stats (collapsible) */
+
+.country-stats summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  list-style: none;
+}
+
+.country-stats summary::-webkit-details-marker {
+  display: none;
+}
+
+.country-stats summary:focus-visible {
+  border-radius: 6px;
+  outline: 2px solid var(--brand);
+  outline-offset: 4px;
+}
+
+.country-stats summary h2 {
+  margin: 0;
+}
+
+.country-stats summary::after {
+  width: 7px;
+  height: 7px;
+  margin: -4px 4px 0 auto;
+  border: solid var(--muted);
+  border-width: 0 2px 2px 0;
+  content: "";
+  transform: rotate(45deg);
+}
+
+.country-stats[open] summary::after {
+  margin-top: 4px;
+  transform: rotate(225deg);
+}
+
+.country-stats-count {
+  color: var(--muted);
+  font-size: .78rem;
+}
+
+.country-stats table {
+  width: 100%;
+  margin-top: 12px;
+  border-collapse: collapse;
+  font-size: .78rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.country-stats th,
+.country-stats td {
+  padding: 7px 0 7px 8px;
+  border-bottom: 1px solid #ececea;
+  text-align: right;
+}
+
+.country-stats th:first-child {
+  padding-left: 0;
+  text-align: left;
+}
+
+.country-stats thead th {
+  color: var(--muted);
+  font-size: .7rem;
+  font-weight: 600;
+}
+
+.country-stats tbody th {
+  font-weight: 500;
+}
+
+.country-stats tbody tr:last-child > * {
+  border-bottom: 0;
+}
+
+.country-stats td {
+  white-space: nowrap;
+}
+
+.country-stats-planned {
+  margin-left: 3px;
+  font-size: .7rem;
+}
+
+/* Stronger badge for places with more protest days (js/stat-level.js) */
+
+.stat-level {
+  display: inline-block;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-weight: 500;
+}
+
+.stat-level-medium {
+  color: var(--status-completed-text);
+  background: #fbd5e1;
+  font-weight: 700;
+}
+
+.stat-level-high {
+  color: #ffffff;
+  background: var(--importance-major);
+  font-weight: 800;
+}
+
+/* Per-city stats: many rows, so the list scrolls on its own */
+
+.city-stats-scroll {
+  position: relative;
+  max-height: 360px;
+  margin-top: 12px;
+  padding-right: 8px;
+  overflow: hidden auto;
+}
+
+.city-stats-scroll:focus-visible {
+  outline: 2px solid var(--brand);
+}
+
+.city-stats table {
+  margin-top: 0;
+}
+
+.city-stats thead th {
+  position: sticky;
+  top: 0;
+  background: var(--surface-solid);
+}
+
+.city-stats-country {
+  display: block;
+  color: var(--muted);
+  font-size: .7rem;
+  font-weight: 400;
 }
 
 .social-city {

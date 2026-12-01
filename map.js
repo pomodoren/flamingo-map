@@ -9,7 +9,10 @@ import {
   visibleCountElement,
   protestCountElement,
   plannedCountElement,
-  majorCountElement,
+  countryCountElement,
+  countryStatsBodyElement,
+  cityStatsCountElement,
+  cityStatsBodyElement,
   protestTimelineElement,
   panelElement,
   sidebarHandleElement,
@@ -29,6 +32,8 @@ import { openMediaGallery, closeMediaGallery } from "./js/media-gallery.js";
 import "./js/photo-viewer.js";
 import { renderPhotoGallery } from "./js/photo-gallery.js";
 import { renderUpcomingProtests } from "./js/upcoming.js";
+import { renderCountryStatistics } from "./js/country-stats.js";
+import { renderCityStatistics } from "./js/city-stats.js";
 import { renderProtestTimeline } from "./js/protest-timeline.js";
 import { openSubmitDialog, closeSubmitDialog } from "./js/submit-dialog.js";
 import {
@@ -208,10 +213,16 @@ function updateStatistics(features) {
     plannedCountElement.textContent = String(stats.plannedDays ?? 0);
   }
 
-  if (majorCountElement) {
-    majorCountElement.textContent = String(stats.majorDays ?? 0);
-  }
-
+  renderCountryStatistics(
+    countryStatsBodyElement,
+    countryCountElement,
+    features
+  );
+  renderCityStatistics(
+    cityStatsBodyElement,
+    cityStatsCountElement,
+    features
+  );
   renderProtestTimeline(protestTimelineElement, features);
 }
 

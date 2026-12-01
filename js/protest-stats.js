@@ -8,7 +8,6 @@ export function calculateProtestStatistics(features) {
     // inflate it, matching how the map markers split "actual" vs "planned".
     actualDays: 0,
     plannedDays: 0,
-    majorDays: 0,
   };
 
   for (const feature of features) {
@@ -19,15 +18,6 @@ export function calculateProtestStatistics(features) {
 
     stats.actualDays += actual;
     stats.plannedDays += planned;
-
-    const major = countProtestDaysBySchedule(
-      protests.filter(
-        protest =>
-          protest.importance === "major" || protest.major === true
-      )
-    );
-
-    stats.majorDays += major.actual + major.planned;
   }
 
   return stats;

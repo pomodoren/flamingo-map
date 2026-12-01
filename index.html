@@ -174,7 +174,10 @@
 
         <!-- Statistikat -->
         <section class="panel-section">
-          <h2>Lëvizja në shifra</h2>
+          <details class="country-stats" open>
+            <summary>
+              <h2>Lëvizja në shifra</h2>
+            </summary>
 
           <div class="stats-list">
             <div class="stat-row">
@@ -198,17 +201,6 @@
             </div>
 
             <div class="stat-row">
-              <span class="stat-label">
-                <span class="status-dot status-major" aria-hidden="true"></span>
-                Tubime të mëdha
-              </span>
-
-              <strong id="major-count" class="stat-value stat-major">
-                0
-              </strong>
-            </div>
-
-            <div class="stat-row">
               <span class="stat-label">Qytete</span>
 
               <strong id="visible-count" class="stat-value">0</strong>
@@ -219,6 +211,50 @@
             Ditët e planifikuara shfaqen veç dhe nuk llogariten te "Ditë
             protestash".
           </p>
+          </details>
+        </section>
+
+        <!-- Statistikat sipas shtetit -->
+        <section class="panel-section">
+          <details class="country-stats">
+            <summary>
+              <h2>Sipas shtetit</h2>
+              <span id="country-count" class="country-stats-count">0</span>
+            </summary>
+
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Shteti</th>
+                  <th scope="col">Qytete</th>
+                  <th scope="col">Ditë</th>
+                </tr>
+              </thead>
+              <tbody id="country-stats-body"></tbody>
+            </table>
+          </details>
+        </section>
+
+        <!-- Statistikat sipas qytetit -->
+        <section class="panel-section">
+          <details class="country-stats city-stats">
+            <summary>
+              <h2>Sipas qytetit</h2>
+              <span id="city-stats-count" class="country-stats-count">0</span>
+            </summary>
+
+            <div class="city-stats-scroll" tabindex="0" role="region" aria-label="Statistikat sipas qytetit">
+              <table>
+                <thead>
+                  <tr>
+                    <th scope="col">Qyteti</th>
+                    <th scope="col">Ditë</th>
+                  </tr>
+                </thead>
+                <tbody id="city-stats-body"></tbody>
+              </table>
+            </div>
+          </details>
         </section>
 
         <!-- Ditë protestash në javë -->
