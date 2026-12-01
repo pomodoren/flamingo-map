@@ -482,6 +482,19 @@
     "drive_gallery_url": "",
     "protests": [
       {
+        "id": "370",
+        "title": "Tirana Proteston!",
+        "startDate": "2026-11-01",
+        "endDate": "2026-11-30",
+        "dayCount": 30,
+        "importance": "normal",
+        "participants": null,
+        "location": "",
+        "description": "",
+        "source": "",
+        "sourceUrl": ""
+      },
+      {
         "id": "363",
         "title": "Tirana Proteston!",
         "startDate": "2026-10-01",
@@ -963,8 +976,8 @@
         "sourceUrl": ""
       }
     ],
-    "protestRecordCount": 37,
-    "protestCount": 154
+    "protestRecordCount": 38,
+    "protestCount": 184
   },
   {
     "id": "vlore-albania",
