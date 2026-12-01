@@ -1,5 +1,5 @@
 import { UPCOMING_STATUSES } from "./config.js";
-import { getEffectiveStatus } from "./protest-schedule.js";
+import { countProtestDaysBySchedule, getEffectiveStatus } from "./protest-schedule.js";
 
 export function parseIsoDate(value) {
   const match = String(value || "").trim().match(/^(\d{4})-(\d{2})-(\d{2})$/);
@@ -97,10 +97,8 @@ export function normalizeLocation(location) {
         .filter(Boolean)
     : [];
 
-  const calculatedDayCount = protests.reduce(
-    (total, protest) => total + getProtestDayCount(protest),
-    0
-  );
+  const { actual, planned } = countProtestDaysBySchedule(protests);
+  const calculatedDayCount = actual + planned;
 
   return {
     id,

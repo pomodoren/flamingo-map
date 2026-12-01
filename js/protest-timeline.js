@@ -1,14 +1,13 @@
 /*
  * Weekly timeline chart in the sidebar: how many protest days fell in
  * each week (Monday–Sunday). Like the "Ditë protestash" stat, every day a
- * protest spans counts — a month-long daily protest adds 7 to each full
- * week. Bars are stacked into "actual" (up to and including today) and
+ * protest spans counts, but each date only once per city — a month-long
+ * daily protest adds 7 to each full week. Bars are stacked into "actual" (up to and including today) and
  * "planned" (still ahead), the same split as the stats above it.
  */
 
 import {
-  getProtestStartDate,
-  getProtestEndDate,
+  getUniqueProtestDays,
   getDateKeyInTimeZone,
   parseProtestDate,
 } from "./protest-schedule.js";
@@ -39,27 +38,15 @@ export function calculateWeeklyProtests(features) {
   const weeks = new Map();
 
   for (const feature of features) {
-    for (const protest of feature.get("protests") || []) {
-      const start = getProtestStartDate(protest);
+    const days = getUniqueProtestDays(feature.get("protests") || []);
 
-      if (!start) {
-        continue;
-      }
+    for (const dayKey of days) {
+      const day = parseProtestDate(dayKey);
+      const key = startOfWeek(day).getTime();
+      const bucket = weeks.get(key) ?? { actual: 0, planned: 0 };
 
-      const rawEnd = getProtestEndDate(protest) || start;
-      const end = rawEnd < start ? start : rawEnd;
-
-      for (
-        let day = start;
-        day <= end;
-        day = new Date(day.getTime() + DAY_MS)
-      ) {
-        const key = startOfWeek(day).getTime();
-        const bucket = weeks.get(key) ?? { actual: 0, planned: 0 };
-
-        bucket[day > today ? "planned" : "actual"] += 1;
-        weeks.set(key, bucket);
-      }
+      bucket[day > today ? "planned" : "actual"] += 1;
+      weeks.set(key, bucket);
     }
   }
 

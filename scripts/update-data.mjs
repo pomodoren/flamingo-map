@@ -97,11 +97,9 @@ for (const city of cities) {
   // Number of spreadsheet protest entries.
   city.protestRecordCount = city.protests.length;
 
-  // Number of actual protest calendar days.
-  city.protestCount = city.protests.reduce(
-    (total, protest) => total + protest.dayCount,
-    0
-  );
+  // Number of calendar days with a protest. Overlapping entries in the
+  // same city share a day, so each date counts once.
+  city.protestCount = countUniqueProtestDays(city.protests);
 }
 
 const output = cities.filter(city => city.protests.length > 0);
@@ -320,6 +318,21 @@ function countProtestDays(startDate, endDate) {
   return Math.floor(
     (end - start) / millisecondsPerDay
   ) + 1;
+}
+
+function countUniqueProtestDays(protests) {
+  const millisecondsPerDay = 24 * 60 * 60 * 1000;
+  const days = new Set();
+
+  for (const protest of protests) {
+    const start = isoDateToUtcTimestamp(protest.startDate);
+
+    for (let offset = 0; offset < protest.dayCount; offset += 1) {
+      days.add(start + offset * millisecondsPerDay);
+    }
+  }
+
+  return days.size;
 }
 
 function normalizeIsoDate(value) {

@@ -44,3 +44,20 @@ jobs:
 
           git commit -m "Update map data"
           git push
+
+  # GitHub disables scheduled workflows in public repositories after 60 days
+  # without a commit. Re-enabling this workflow on every run resets that
+  # timer, even when the data has not changed or the update above failed.
+  keep-schedule-alive:
+    runs-on: ubuntu-latest
+
+    permissions:
+      actions: write
+
+    steps:
+      - name: Reset the inactivity timer
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api --method PUT \
+            "repos/${{ github.repository }}/actions/workflows/update-data.yml/enable"

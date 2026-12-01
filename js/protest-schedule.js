@@ -96,56 +96,53 @@ export function countInclusiveDaysBetweenDates(startDate, endDate) {
   );
 }
 
-// Splits protest days into "actual" (days up to and including today) and
-// "planned" (days still ahead) so that only what's genuinely still
-// ahead inflates the "planned" count — see splitProtestDays() below.
-export function countProtestDaysBySchedule(protests) {
-  return protests.reduce(
-    (totals, protest) => {
-      const { actual, planned } = splitProtestDays(protest);
+// Every date (YYYY-MM-DD) covered by a city's protests, each listed once.
+// Pass one city's protests at a time: overlapping entries in the same city
+// share a day, but protests in different cities do not.
+export function getUniqueProtestDays(protests) {
+  const days = new Set();
 
-      totals.actual += actual;
-      totals.planned += planned;
+  for (const protest of protests) {
+    const start = getProtestStartDate(protest);
 
-      return totals;
-    },
-    { actual: 0, planned: 0 }
-  );
+    if (!start) continue;
+
+    const dayCount = countInclusiveDaysBetweenDates(
+      start,
+      getProtestEndDate(protest)
+    );
+
+    for (let offset = 0; offset < dayCount; offset += 1) {
+      const day = new Date(start.getTime());
+      day.setUTCDate(day.getUTCDate() + offset);
+      days.add(day.toISOString().slice(0, 10));
+    }
+  }
+
+  return days;
 }
 
-// Splits a single protest's day range into "actual" and "planned" days,
-// purely by date: days up to and including today count as "actual", the
-// remaining days ahead as "planned". This matters for an in-progress
-// ("active") range like "7 Aug – 31 Aug" viewed on the 9th — the 7th–9th
-// already happened, the rest haven't yet.
-export function splitProtestDays(protest) {
-  const start = getProtestStartDate(protest);
-  const end = getProtestEndDate(protest);
-  const totalDays = countInclusiveDaysBetweenDates(start, end);
-
-  if (!start) {
-    return { actual: totalDays, planned: 0 };
-  }
-
+// Splits one city's protest days, purely by date, into "actual" (up to and
+// including today) and "planned" (still ahead). A date covered by several
+// entries counts once. Protests without a date count as one actual day each.
+export function countProtestDaysBySchedule(protests) {
   const todayKey = getDateKeyInTimeZone(new Date());
-  const startKey = getDateKeyInTimeZone(start);
+  const days = getUniqueProtestDays(protests);
 
-  // Hasn't started yet — nothing has happened, every day is still ahead.
-  if (startKey > todayKey) {
-    return { actual: 0, planned: totalDays };
+  let actual = protests.filter(
+    protest => !getProtestStartDate(protest)
+  ).length;
+  let planned = 0;
+
+  for (const day of days) {
+    if (day > todayKey) {
+      planned += 1;
+    } else {
+      actual += 1;
+    }
   }
 
-  const elapsedDays = countInclusiveDaysBetweenDates(
-    start,
-    parseProtestDate(todayKey)
-  );
-
-  const actual = Math.min(elapsedDays, totalDays);
-
-  return {
-    actual,
-    planned: totalDays - actual,
-  };
+  return { actual, planned };
 }
 
 const CENTRAL_EUROPE_TIMEZONE = "Europe/Berlin";

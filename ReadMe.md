@@ -88,7 +88,9 @@ around 1600px on the long side (JPEG or WebP) so the gallery loads fast.
 Day counts (shown in the sidebar stats, the upcoming rail, marker labels,
 and popups) are always derived from each protest's `start_date`/`end_date`
 range rather than trusted from a stale precomputed value, so a multi-day
-protest is counted for every day it spans.
+protest is counted for every day it spans. Each date counts once per city:
+entries that overlap in the same city share a day, while protests in
+different cities on the same date count separately.
 
 ## License
 

@@ -1,5 +1,4 @@
-import { getProtestDayCount } from "./protest-data.js";
-import { splitProtestDays } from "./protest-schedule.js";
+import { countProtestDaysBySchedule } from "./protest-schedule.js";
 
 export function calculateProtestStatistics(features) {
   const stats = {
@@ -15,19 +14,20 @@ export function calculateProtestStatistics(features) {
   for (const feature of features) {
     const protests = feature.get("protests") || [];
 
-    for (const protest of protests) {
-      // Days that already happened count as actual even for an
-      // in-progress "planned" range — only the days still ahead count
-      // as planned. See splitProtestDays() for why.
-      const { actual, planned } = splitProtestDays(protest);
+    // Each date counts once per city, however many entries cover it.
+    const { actual, planned } = countProtestDaysBySchedule(protests);
 
-      stats.actualDays += actual;
-      stats.plannedDays += planned;
+    stats.actualDays += actual;
+    stats.plannedDays += planned;
 
-      if (protest.importance === "major" || protest.major === true) {
-        stats.majorDays += getProtestDayCount(protest);
-      }
-    }
+    const major = countProtestDaysBySchedule(
+      protests.filter(
+        protest =>
+          protest.importance === "major" || protest.major === true
+      )
+    );
+
+    stats.majorDays += major.actual + major.planned;
   }
 
   return stats;

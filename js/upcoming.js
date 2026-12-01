@@ -3,7 +3,8 @@ import { escapeHtml, formatDate } from "./text-format.js";
 import {
   getEffectiveStatus,
   isProtestToday,
-  splitProtestDays,
+  getDateKeyInTimeZone,
+  getUniqueProtestDays,
 } from "./protest-schedule.js";
 import { getStatusLabel } from "./popup.js";
 import { source, map } from "./map-instance.js";
@@ -86,16 +87,25 @@ export function renderUpcomingProtests(onOpen) {
     getUpcomingProtests();
 
   if (upcomingCountElement) {
-    // Count days, not entries — a single protest spanning several days
-    // should add that many. For one already under way ("active"), only
-    // today and the days still ahead count, not the ones already elapsed.
-    const upcomingDays = upcoming.reduce(
-      (total, protest) =>
-        total +
-        splitProtestDays(protest).planned +
-        (protest.status === "active" ? 1 : 0),
-      0
-    );
+    // Count days, not entries, and each date once per city. For a protest
+    // already under way, only today and the days still ahead count.
+    const todayKey = getDateKeyInTimeZone(new Date());
+    const protestsByCity = new Map();
+
+    for (const protest of upcoming) {
+      const cityProtests = protestsByCity.get(protest.feature) ?? [];
+
+      cityProtests.push(protest);
+      protestsByCity.set(protest.feature, cityProtests);
+    }
+
+    let upcomingDays = 0;
+
+    for (const cityProtests of protestsByCity.values()) {
+      for (const day of getUniqueProtestDays(cityProtests)) {
+        if (day >= todayKey) upcomingDays += 1;
+      }
+    }
 
     upcomingCountElement.textContent =
       String(upcomingDays);
